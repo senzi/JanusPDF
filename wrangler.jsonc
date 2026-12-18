@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "januspdf",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./www"
+  },
+  "routes": [
+    {
+      "pattern": "janus.closeai.moe",
+      "custom_domain": true
+    }
+  ]
+}

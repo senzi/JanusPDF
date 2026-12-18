@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JanusPDF · 一份 PDF，两组密码，四种视图</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
     :root {
       --bg: #0d1117;
@@ -74,6 +75,14 @@
       margin: 0 auto 28px;
     }
 
+    .cta-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
     .download-btn {
       display: inline-flex;
       align-items: center;
@@ -92,6 +101,27 @@
     .download-btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .github-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .github-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .file-meta {
@@ -285,11 +315,16 @@
       <div class="eyebrow">JanusPDF · 互动演示</div>
       <h1>一份 PDF，<wbr>两组密码，<wbr>四种视图</h1>
       <p class="subtitle">
-        在阅读器的密码框中输入不同密码，分别打开「破晓」与「夜幕」。再试试打印预览，看看同一页上的文字和配色会怎样变化。
+        在阅读器的密码框中输入不同密码，分别打开「破晓」与「夜幕」。<br />再试试打印预览，看看同一页上的文字和配色会怎样变化。
       </p>
-      <a class="download-btn" href="./daybreak-nightfall-quad.pdf" download="daybreak-nightfall-quad.pdf">
-        <span>下载示例 PDF</span>
-      </a>
+      <div class="cta-group">
+        <a class="download-btn" href="./daybreak-nightfall-quad.pdf" download="daybreak-nightfall-quad.pdf">
+          <span>下载示例 PDF</span>
+        </a>
+        <a class="github-btn" href="https://github.com/senzi/JanusPDF" target="_blank" rel="noopener noreferrer">
+          <span>GitHub 仓库</span>
+        </a>
+      </div>
       <div class="file-meta">daybreak-nightfall-quad.pdf · 204,783 字节</div>
     </header>
 
@@ -303,7 +338,7 @@
           <span class="key-code" id="pw-day">DAYBREAK2026</span>
           <button class="copy-btn" type="button" data-copy="DAYBREAK2026">复制密码</button>
         </div>
-        <p class="key-desc">屏幕视图以暖金和象牙白为主。打印视图换成赤铜与朱砂色，正文也随之改变。</p>
+        <p class="key-desc">屏幕视图以暖金和象牙白为主。<br />打印视图换成赤铜与朱砂色，正文也随之改变。</p>
       </div>
 
       <div class="key-card night">
@@ -315,7 +350,7 @@
           <span class="key-code" id="pw-night">NIGHTFALL2026</span>
           <button class="copy-btn" type="button" data-copy="NIGHTFALL2026">复制密码</button>
         </div>
-        <p class="key-desc">屏幕视图以午夜深蓝为主。打印视图换成深靛与紫墨色，呈现另一段宣言。</p>
+        <p class="key-desc">屏幕视图以午夜深蓝为主。<br />打印视图换成深靛与紫墨色，呈现另一段宣言。</p>
       </div>
     </section>
 
@@ -350,7 +385,7 @@
       </div>
       <div class="hash-item">
         <span class="hash-tag">SHA-512</span>
-        <span class="hash-val">27639f975df5b0008ad12cc2a0aaec3c4af5391d80a4bc370079b191ceb59c8b372789c64f1c6c7257d5ef49427101efbce1985e166c2ee9307f20ad427ce3b1</span>
+        <span class="hash-val">27639f975df5b0008ad12cc2a0aaec3c4af5391d80a4bc370079b191ceb59c8b<br />372789c64f1c6c7257d5ef49427101efbce1985e166c2ee9307f20ad427ce3b1</span>
         <button class="copy-btn" type="button" data-copy="27639f975df5b0008ad12cc2a0aaec3c4af5391d80a4bc370079b191ceb59c8b372789c64f1c6c7257d5ef49427101efbce1985e166c2ee9307f20ad427ce3b1">复制</button>
       </div>
     </section>

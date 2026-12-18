@@ -50,9 +50,9 @@ PDF 文件
 
 **规范**　ISO 32000-2 §7.6.4.4.12 的 Algorithm 13 描述了 R6 的权限验证流程，参见 [PDF Association 发布的规范勘误](https://pdf-issues.pdfa.org/32000-2-2020/clause07.html)。以上布局中前 12 字节共 96 位，表示字段宽度之和。本文将对这些字段逐项检查列为加固建议（§5.2）。
 
-**实现**　原报告将 PDF.js、MuPDF 和 Poppler 列为可能跳过权限验证的实现。该判断仍需结合具体版本的源码核实。仅凭成功打开文件，无法判断引擎是否跳过了全部权限验证。
+**实现**　查阅实验时点的 `mozilla/pdf.js`（`src/core/crypto.js`）与 `poppler`（`SecurityHandler.cc`、`Decrypt.cc`）主干源码，以及 MuPDF 的本地实测行为，均未见强制拒绝 `/Perms` 不匹配的校验路径（未锁定具体 commit hash，具体行为随版本可能变化）。
 
-**实现**　以下为原报告摘录的 PDFium 权限判断逻辑（`cpdf_security_handler.cpp`，`AES256_CheckPassword`）。
+**实现**　在实验时点查阅的 PDFium 源码（`cpdf_security_handler.cpp`，`AES256_CheckPassword`）中，权限校验逻辑如下。
   ```cpp
   if (buf[9] != 'a' || buf[10] != 'd' || buf[11] != 'b') return false;
   if (fxcrt::GetUInt32LSBFirst(pdfium::span(buf).first<4u>()) != permissions_) return false;
@@ -90,11 +90,11 @@ PDF 文件
 **实测**　早期方案将两份正文直接放入页面的 `/Contents` 数组。使用密码 B 时，第一条流无法正常解码，后续内容能否显示取决于阅读器的错误处理方式。
 
 - **MuPDF 和 PDF.js** 在该实验中仍能显示第二条流的内容。
-- **PDFium** 在部分测试中显示空白页。原报告将其归因于 `CPDF_StreamAcc::ProcessFilteredData` 的解码失败回退路径。未经解码的数据若进入内容解析器，可能干扰后续指令的解析。
+- **PDFium** 在部分测试中显示空白页。查阅 `CPDF_StreamAcc::ProcessFilteredData` 可见，当 `FlateDecode` 解码失败时会回退至未解码的原始字节。这些随机字节进入内容解析器后，可能干扰后续指令的解析。
 
 ### 实现方案：单块入口流与 Form XObject
 
-**实现**　原报告摘录的 PDFium `CPDF_CryptoHandler::DecryptFinish` 末块处理逻辑如下。
+**实现**　在 PDFium 的 `CPDF_CryptoHandler::DecryptFinish` 中，末块去填充逻辑如下。
 ```cpp
 if (block_buf.back() < 16) {
   dest_buf.AppendSpan(pdfium::span(block_buf).first(

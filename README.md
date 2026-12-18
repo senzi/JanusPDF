@@ -12,7 +12,7 @@
 
 ## 快速试玩
 
-直接下载并打开 [samples/daybreak-nightfall-quad.pdf](samples/daybreak-nightfall-quad.pdf)（也可通过 `www/index.html` 静态演示页体验）：
+直接下载并打开 [samples/daybreak-nightfall-quad.pdf](samples/daybreak-nightfall-quad.pdf)，或访问在线演示页 [janus.closeai.moe](https://janus.closeai.moe)（对应仓库内 `www/` 目录）：
 
 | 输入密码 | 查看方式 | 呈现内容 |
 |---|---|---|
@@ -78,6 +78,7 @@ JanusPDF/
 ├── www/
 │   ├── index.html                   # 零技术细节的静态试玩演示页
 │   └── daybreak-nightfall-quad.pdf  # 供演示页直接下载的示例文件副本
+├── wrangler.jsonc                   # Cloudflare Workers 静态部署配置（janus.closeai.moe）
 ├── LICENSE                          # MIT License
 └── README.md
 ```
