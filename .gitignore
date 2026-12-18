@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.lib
+*.exp
+*.obj
+*.pdb
+_preview_*.png
+_raw_*.png
+.DS_Store
+Thumbs.db
