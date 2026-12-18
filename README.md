@@ -4,6 +4,8 @@
 
 > 名称取自罗马神话中的双面神雅努斯（Janus）。本项目是一个面向 PDF 加密标准（ISO 32000-2）与解析器行为的格式奇观与研究项目。
 
+![JanusPDF 四态预览](assets/quad-preview.png)
+
 ---
 
 ## 快速试玩
@@ -44,6 +46,8 @@ Get-FileHash .\samples\daybreak-nightfall-quad.pdf -Algorithm SHA256
 
 ## 核心技术原理
 
+> 完整的密码学推演、CUDA 优化细节、PDFium 源码分析、大模型智能体黑白盒实测及防御检测建议，请阅读 **[技术深潜报告（docs/TECHNICAL.md）](docs/TECHNICAL.md)**。
+
 1. **R6 双密钥独立封装（`/UE` ≠ `/OE`）**：
    在 PDF 2.0（`V=5, R=6` AES-256）标准安全处理器中，User 密码经 `/UE` 解出文件加密密钥，Owner 密码经 `/OE` 解出文件加密密钥。规范假定二者封装同一把密钥，但结构上完全独立，因此可以分别封装两把不同的 256-bit 文件密钥 `K_A ≠ K_B`。
 2. **57-bit `/Perms` 生日碰撞（含打印权限位约束）**：
@@ -62,8 +66,12 @@ Get-FileHash .\samples\daybreak-nightfall-quad.pdf -Algorithm SHA256
 
 ```text
 JanusPDF/
+├── assets/
+│   └── quad-preview.png             # 四态对比预览图
 ├── collider/
 │   └── perms_collide.cu             # CUDA AES-256 /Perms 碰撞搜索器（含打印权限位约束）
+├── docs/
+│   └── TECHNICAL.md                 # 技术深潜报告（原理、智能体取证视角与防御建议）
 ├── generator/
 │   ├── build_quad_mirror_pdf.py     # 四态（2 密码 × 屏显/打印）纯矢量中文宣言生成脚本
 │   └── build_dual_key_pdf.py        # 极简双态（2 密码）生成脚本参考
