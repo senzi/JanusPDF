@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JanusPDF · 一份文件，四重世界</title>
+  <title>JanusPDF · 一份 PDF，两组密码，四种视图</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -283,66 +283,66 @@
   <main class="container">
     <header>
       <div class="eyebrow">JanusPDF · 互动演示</div>
-      <h1>一份文件，四重世界</h1>
+      <h1>一份 PDF，<wbr>两组密码，<wbr>四种视图</h1>
       <p class="subtitle">
-        这里只有一个普通的加密 PDF 文件，无需任何专用软件。用两把互为镜像的钥匙打开它，再试着按下打印预览——你会看到四段截然不同的宣言。
+        在阅读器的密码框中输入不同密码，分别打开「破晓」与「夜幕」。再试试打印预览，看看同一页上的文字和配色会怎样变化。
       </p>
       <a class="download-btn" href="./daybreak-nightfall-quad.pdf" download="daybreak-nightfall-quad.pdf">
-        <span>下载演示文件（daybreak-nightfall-quad.pdf）</span>
+        <span>下载示例 PDF</span>
       </a>
-      <div class="file-meta">单文件 · 204,783 字节 · 直接拖入浏览器或本地 PDF 阅读器即可</div>
+      <div class="file-meta">daybreak-nightfall-quad.pdf · 204,783 字节</div>
     </header>
 
-    <section class="keys-grid" aria-label="镜像钥匙">
+    <section class="keys-grid" aria-label="两组演示密码">
       <div class="key-card day">
         <div class="key-label">
-          <span>第一把钥匙 · 破晓</span>
-          <span>2 重状态</span>
+          <span>密码 A · 破晓</span>
+          <span>屏幕 / 打印</span>
         </div>
         <div class="key-row">
           <span class="key-code" id="pw-day">DAYBREAK2026</span>
           <button class="copy-btn" type="button" data-copy="DAYBREAK2026">复制密码</button>
         </div>
-        <p class="key-desc">推开白昼的一侧。屏幕上是一段破晓引言，进入打印预览后会切换为另一段纸面宣言。</p>
+        <p class="key-desc">屏幕视图以暖金和象牙白为主。打印视图换成赤铜与朱砂色，正文也随之改变。</p>
       </div>
 
       <div class="key-card night">
         <div class="key-label">
-          <span>第二把钥匙 · 夜幕</span>
-          <span>2 重状态</span>
+          <span>密码 B · 夜幕</span>
+          <span>屏幕 / 打印</span>
         </div>
         <div class="key-row">
           <span class="key-code" id="pw-night">NIGHTFALL2026</span>
           <button class="copy-btn" type="button" data-copy="NIGHTFALL2026">复制密码</button>
         </div>
-        <p class="key-desc">步入同一份文件的背面。屏幕呈现午夜深蓝视图，进入打印预览后会切换为另一段纸面内容。</p>
+        <p class="key-desc">屏幕视图以午夜深蓝为主。打印视图换成深靛与紫墨色，呈现另一段宣言。</p>
       </div>
     </section>
 
     <section class="steps">
-      <h2>怎么玩？只需四步</h2>
+      <h2>四步体验全部视图</h2>
       <ol class="step-list">
         <li>
           <span class="step-num">1</span>
-          <span>点击上方按钮下载 <strong>daybreak-nightfall-quad.pdf</strong>，用你常用的浏览器或桌面 PDF 阅读器打开它。</span>
+          <span>下载示例 PDF，用浏览器或桌面 PDF 阅读器打开。</span>
         </li>
         <li>
           <span class="step-num">2</span>
-          <span>在弹出的密码框中输入第一把钥匙 <strong>DAYBREAK2026</strong>，查看第一重画面（破晓 · 屏幕视图）。</span>
+          <span>在密码框中输入 <strong>DAYBREAK2026</strong>，查看「破晓」的屏幕视图。</span>
         </li>
         <li>
           <span class="step-num">3</span>
-          <span>保持页面打开，按下 <kbd>Ctrl</kbd> + <kbd>P</kbd>（macOS 为 <kbd>⌘</kbd> + <kbd>P</kbd>）进入<strong>打印预览</strong>，观察画面与文字的变化——这是第二重世界。</span>
+          <span>按 <kbd>Ctrl</kbd> + <kbd>P</kbd>（macOS 上按 <kbd>⌘</kbd> + <kbd>P</kbd>）打开<strong>打印预览</strong>，对比两种视图的文字和配色，无需实际打印。</span>
         </li>
         <li>
           <span class="step-num">4</span>
-          <span>关闭标签页或重新打开<strong>同一个 PDF 文件</strong>，这次输入第二把钥匙 <strong>NIGHTFALL2026</strong>，分别查看屏幕阅读与打印预览，解锁第三与第四重世界。</span>
+          <span>退出打印预览，关闭并重新打开<strong>同一份 PDF</strong>。输入 <strong>NIGHTFALL2026</strong>，查看「夜幕」的屏幕视图，再打开打印预览。</span>
         </li>
       </ol>
     </section>
 
     <section class="checksum" aria-label="文件完整性校验">
-      <h2>文件校验（确认两把钥匙打开的是同一个文件）</h2>
+      <h2>文件校验</h2>
       <div class="hash-item">
         <span class="hash-tag">SHA-256</span>
         <span class="hash-val">97bb7cefb2e3b7647b7d9ac67016e3d90e206fbb01d54c6b258b7aa1e185f28a</span>
@@ -356,7 +356,7 @@
     </section>
 
     <p class="note">
-      提示：绝大部分主流浏览器与桌面 PDF 阅读器均可完整体验全部四种状态；极少数阅读器可能暂不支持打印预览时的画面切换。
+      若阅读器拒绝其中一组密码，或打印预览与屏幕视图相同，请尝试其他阅读器。不同阅读器对密码验证和打印视图的支持存在差异。
     </p>
   </main>
 
