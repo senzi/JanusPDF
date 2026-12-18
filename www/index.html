@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JanusPDF · 一份文件，四重世界</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #eef2f7;
+      --muted: #9aa6b8;
+      --day-1: #d9822b;
+      --day-2: #f4c27f;
+      --day-bg: rgba(217, 130, 43, 0.12);
+      --night-1: #5b8def;
+      --night-2: #9ec0ff;
+      --night-bg: rgba(91, 141, 239, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      background:
+        radial-gradient(60% 50% at 15% 10%, rgba(217, 130, 43, 0.18), transparent 70%),
+        radial-gradient(60% 50% at 85% 15%, rgba(91, 141, 239, 0.2), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+      padding: 48px 20px 72px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      background: var(--surface);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      background: linear-gradient(100deg, var(--day-2) 0%, #ffffff 50%, var(--night-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0d1117;
+      background: linear-gradient(120deg, var(--day-2), #ffffff 52%, var(--night-2));
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 28px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .file-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .key-card {
+      border-radius: 16px;
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .key-card.day {
+      border-color: rgba(217, 130, 43, 0.38);
+      background: linear-gradient(160deg, var(--day-bg), rgba(255, 255, 255, 0.02));
+    }
+
+    .key-card.night {
+      border-color: rgba(91, 141, 239, 0.38);
+      background: linear-gradient(160deg, var(--night-bg), rgba(255, 255, 255, 0.02));
+    }
+
+    .key-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .key-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .day .key-code { color: var(--day-2); }
+    .night .key-code { color: var(--night-2); }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .key-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .steps {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+
+    .steps h2 {
+      font-size: 18px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .step-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: 14.5px;
+      color: #d6dde8;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding: 0 12px;
+    }
+
+    .checksum {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .checksum h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hash-item {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .hash-item:last-of-type { margin-bottom: 0; }
+
+    .hash-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .hash-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #d6dde8;
+      word-break: break-all;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">JanusPDF · 互动演示</div>
+      <h1>一份文件，四重世界</h1>
+      <p class="subtitle">
+        这里只有一个普通的加密 PDF 文件，无需任何专用软件。用两把互为镜像的钥匙打开它，再试着按下打印预览——你会看到四段截然不同的宣言。
+      </p>
+      <a class="download-btn" href="./daybreak-nightfall-quad.pdf" download="daybreak-nightfall-quad.pdf">
+        <span>下载演示文件（daybreak-nightfall-quad.pdf）</span>
+      </a>
+      <div class="file-meta">单文件 · 204,783 字节 · 直接拖入浏览器或本地 PDF 阅读器即可</div>
+    </header>
+
+    <section class="keys-grid" aria-label="镜像钥匙">
+      <div class="key-card day">
+        <div class="key-label">
+          <span>第一把钥匙 · 破晓</span>
+          <span>2 重状态</span>
+        </div>
+        <div class="key-row">
+          <span class="key-code" id="pw-day">DAYBREAK2026</span>
+          <button class="copy-btn" type="button" data-copy="DAYBREAK2026">复制密码</button>
+        </div>
+        <p class="key-desc">推开白昼的一侧。屏幕上是一段破晓引言，进入打印预览后会切换为另一段纸面宣言。</p>
+      </div>
+
+      <div class="key-card night">
+        <div class="key-label">
+          <span>第二把钥匙 · 夜幕</span>
+          <span>2 重状态</span>
+        </div>
+        <div class="key-row">
+          <span class="key-code" id="pw-night">NIGHTFALL2026</span>
+          <button class="copy-btn" type="button" data-copy="NIGHTFALL2026">复制密码</button>
+        </div>
+        <p class="key-desc">步入同一份文件的背面。屏幕呈现午夜深蓝视图，进入打印预览后会切换为另一段纸面内容。</p>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>怎么玩？只需四步</h2>
+      <ol class="step-list">
+        <li>
+          <span class="step-num">1</span>
+          <span>点击上方按钮下载 <strong>daybreak-nightfall-quad.pdf</strong>，用你常用的浏览器或桌面 PDF 阅读器打开它。</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span>在弹出的密码框中输入第一把钥匙 <strong>DAYBREAK2026</strong>，查看第一重画面（破晓 · 屏幕视图）。</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span>保持页面打开，按下 <kbd>Ctrl</kbd> + <kbd>P</kbd>（macOS 为 <kbd>⌘</kbd> + <kbd>P</kbd>）进入<strong>打印预览</strong>，观察画面与文字的变化——这是第二重世界。</span>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <span>关闭标签页或重新打开<strong>同一个 PDF 文件</strong>，这次输入第二把钥匙 <strong>NIGHTFALL2026</strong>，分别查看屏幕阅读与打印预览，解锁第三与第四重世界。</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="checksum" aria-label="文件完整性校验">
+      <h2>文件校验（确认两把钥匙打开的是同一个文件）</h2>
+      <div class="hash-item">
+        <span class="hash-tag">SHA-256</span>
+        <span class="hash-val">97bb7cefb2e3b7647b7d9ac67016e3d90e206fbb01d54c6b258b7aa1e185f28a</span>
+        <button class="copy-btn" type="button" data-copy="97bb7cefb2e3b7647b7d9ac67016e3d90e206fbb01d54c6b258b7aa1e185f28a">复制</button>
+      </div>
+      <div class="hash-item">
+        <span class="hash-tag">SHA-512</span>
+        <span class="hash-val">27639f975df5b0008ad12cc2a0aaec3c4af5391d80a4bc370079b191ceb59c8b372789c64f1c6c7257d5ef49427101efbce1985e166c2ee9307f20ad427ce3b1</span>
+        <button class="copy-btn" type="button" data-copy="27639f975df5b0008ad12cc2a0aaec3c4af5391d80a4bc370079b191ceb59c8b372789c64f1c6c7257d5ef49427101efbce1985e166c2ee9307f20ad427ce3b1">复制</button>
+      </div>
+    </section>
+
+    <p class="note">
+      提示：绝大部分主流浏览器与桌面 PDF 阅读器均可完整体验全部四种状态；极少数阅读器可能暂不支持打印预览时的画面切换。
+    </p>
+  </main>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = '已复制';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch {
+          btn.textContent = '请手动复制';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
